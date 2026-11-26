@@ -31,12 +31,12 @@ APCD LAB is a Blender-inspired interactive 3D engineering simulation platform fo
 
 
 ## Screenshots
-![Main Dashboard](1.png)
-![Others APCD Devices](2.png)
-![Analytical and Sensitivity Dashboard](3.png)
-![Comparision Between Two Designs](4.png)
-![Equations and Database](5.png)
-![Electrostatic Precipitator](6.png)
+![Main Dashboard](screenshots/1.png)
+![Others APCD Devices](screenshots/2.png)
+![Analytical and Sensitivity Dashboard](screenshots/3.png)
+![Comparision Between Two Designs](screenshots/4.png)
+![Equations and Database](screenshots/5.png)
+![Electrostatic Precipitator](screenshots/6.png)
 
 ## Running the Application
 
