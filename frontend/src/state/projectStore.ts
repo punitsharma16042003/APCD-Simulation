@@ -329,6 +329,13 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
     })),
 
   checkBackendHealth: async () => {
+    const isStaticHost =
+      import.meta.env.VITE_STATIC_MODE === 'true' ||
+      (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'));
+    if (isStaticHost) {
+      set({ backendConnected: false });
+      return;
+    }
     try {
       const res = await fetch('/api/health');
       if (res.ok) {

@@ -51,3 +51,12 @@ cd frontend && npm test
 # Backend API & physics tests
 uv run --with pytest --with httpx --with fastapi --with sqlalchemy --with pydantic pytest tests/
 ```
+
+## Deploying to GitHub Pages
+This repository includes a ready-to-run GitHub Actions workflow at `.github/workflows/deploy-pages.yml` that runs tests, builds `frontend/dist` with relative asset paths, and deploys to GitHub Pages (with all 10 APCD 3D models and calculation engines running 100% client-side).
+
+1. Push the `main` branch to GitHub (`origin`).
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Once the workflow completes, the live app will be available at:
+   `https://punitsharma16042003.github.io/APCD-Simulation/`
