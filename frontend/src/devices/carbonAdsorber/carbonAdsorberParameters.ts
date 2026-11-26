@@ -1,0 +1,147 @@
+import { DevicePreset, EquationDoc, ParameterSpec, SceneComponentSpec, TestCaseDoc } from '../../types/apcd';
+
+export const CARBON_COMPONENTS: SceneComponentSpec[] = [
+  { id: 'vessel', name: 'Adsorber Steel Vessel', role: 'Cylindrical carbon containment shell', defaultVisible: true, color: '#4C9EFF' },
+  { id: 'carbon_bed', name: 'Granular Activated Carbon Bed', role: 'Microporous adsorbent media bed', defaultVisible: true, color: '#334155' },
+  { id: 'support_grid', name: 'Screen Support Grate', role: 'Supports carbon granules & distributes gas', defaultVisible: true, color: '#94A3B8' },
+  { id: 'plenums', name: 'Inlet & Outlet Plenums', role: 'VOC inlet header & clean exhaust stack', defaultVisible: true, color: '#26C6A0' },
+  { id: 'particles', name: 'VOC Adsorption Front', role: 'Level 2 illustrative VOC capture inside bed', defaultVisible: true, color: '#A855F7' },
+];
+
+export const CARBON_PARAMETERS: ParameterSpec[] = [
+  {
+    key: 'bed_depth',
+    label: 'Carbon Bed Depth (Hb)',
+    description: 'Thickness of the granular activated carbon bed.',
+    unit: 'm',
+    group: 'geometrical',
+    type: 'number',
+    min: 0.3,
+    max: 3.0,
+    step: 0.05,
+    defaultValue: 1.0,
+    validityRange: '0.45 – 2.5 m typical fixed bed',
+    affectsGeometry: true,
+  },
+  {
+    key: 'vessel_diameter',
+    label: 'Vessel Diameter (D)',
+    description: 'Internal diameter of the carbon adsorber column.',
+    unit: 'm',
+    group: 'geometrical',
+    type: 'number',
+    min: 0.6,
+    max: 4.5,
+    step: 0.1,
+    defaultValue: 2.0,
+    validityRange: 'Superficial velocity 0.15 – 0.50 m/s',
+    affectsGeometry: true,
+  },
+  {
+    key: 'gas_flow_rate',
+    label: 'Airflow Rate (Q)',
+    description: 'VOC-laden gas volumetric flow rate.',
+    unit: 'm³/s',
+    group: 'operating',
+    type: 'number',
+    min: 0.2,
+    max: 12.0,
+    step: 0.1,
+    defaultValue: 1.2,
+    validityRange: 'Maintain superficial bed velocity < 0.5 m/s',
+  },
+  {
+    key: 'gas_temperature',
+    label: 'Gas Temperature (T)',
+    description: 'Operating inlet air temperature (adsorption drops sharply above 45 °C).',
+    unit: '°C',
+    group: 'operating',
+    type: 'number',
+    min: 15,
+    max: 80,
+    step: 2,
+    defaultValue: 32,
+    validityRange: '15 – 45 °C optimal (risk of bed fire > 60 °C)',
+  },
+  {
+    key: 'inlet_voc_mg',
+    label: 'Inlet VOC Concentration',
+    description: 'Vapor-phase VOC concentration entering carbon bed.',
+    unit: 'mg/Nm³',
+    group: 'pollutant',
+    type: 'number',
+    min: 20,
+    max: 5000,
+    step: 20,
+    defaultValue: 450,
+    validityRange: '20 – 3,000 mg/Nm³',
+  },
+  {
+    key: 'carbon_capacity_pct',
+    label: 'Equilibrium Capacity (We)',
+    description: 'Saturation adsorption capacity (wt% VOC on carbon).',
+    unit: '%',
+    group: 'material',
+    type: 'number',
+    min: 5,
+    max: 35,
+    step: 1,
+    defaultValue: 18,
+    validityRange: '8 – 30 wt% depending on VOC & RH',
+  },
+  {
+    key: 'target_outlet_voc',
+    label: 'Breakthrough Outlet Limit',
+    description: 'Allowable outlet VOC threshold defining breakthrough.',
+    unit: 'mg/Nm³',
+    group: 'constraints',
+    type: 'number',
+    min: 2,
+    max: 100,
+    step: 2,
+    defaultValue: 20,
+    validityRange: '2 – 50 mg/Nm³',
+  },
+];
+
+export const CARBON_PRESETS: DevicePreset[] = [
+  {
+    id: 'voc_polisher',
+    name: 'GAC VOC Polisher (D=2.0m, Hb=1.0m)',
+    description: 'Fixed-bed granular carbon adsorber for solvent vapor abatement.',
+    values: {
+      bed_depth: 1.0,
+      vessel_diameter: 2.0,
+      gas_flow_rate: 1.2,
+      gas_temperature: 32,
+      inlet_voc_mg: 450,
+      carbon_capacity_pct: 18,
+      target_outlet_voc: 20,
+    },
+  },
+];
+
+export const CARBON_EQUATIONS: EquationDoc[] = [
+  {
+    name: 'Wheeler-Jonas Breakthrough Time',
+    formula: 't_b = (W_e · M_c) / (C_in · Q) - (W_e · ρ_b) / (k_v · C_in) · ln( (C_in - C_b) / C_b )',
+    variables: 'W_e = capacity (kg/kg), M_c = carbon mass (kg), k_v = kinetic rate constant (min⁻¹)',
+    description: 'Predicts service life before outlet concentration reaches the breakthrough limit C_b.',
+  },
+  {
+    name: 'Ergun Packed-Bed Pressure Drop',
+    formula: 'ΔP / H_b = 150·μ·v_s·(1-ε)²/(ε³·d_p²) + 1.75·ρ_g·v_s²·(1-ε)/(ε³·d_p)',
+    variables: 'ε = bed voidage (0.42), d_p = pellet diameter (3.5 mm), v_s = superficial velocity',
+    description: 'Viscous + inertial drag through granular carbon pellets.',
+  },
+];
+
+export const CARBON_TEST_CASES: TestCaseDoc[] = [
+  {
+    name: 'Standard VOC Carbon Bed',
+    description: '1.0m deep, 2.0m diameter GAC bed at 1.2 m³/s.',
+    inputs: CARBON_PRESETS[0].values,
+    expectedEfficiencyRange: [94, 99.9],
+    expectedPressureDropRange: [300, 2500],
+  },
+];

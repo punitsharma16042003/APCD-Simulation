@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #17191E;
+    --bg-panel: #22262D;
+    --bg-panel-elevated: #272C35;
+    --bg-viewport: #1B2028;
+    --border-grid: #343B46;
+    --accent-primary: #4C9EFF;
+    --accent-secondary: #26C6A0;
+    --accent-warning: #E6A23C;
+    --accent-error: #E45D62;
+    --text-primary: #E6EAF0;
+    --text-secondary: #9BA5B3;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: #343B46;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #17191E;
+    color: #E6EAF0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blender-style ultra-clean thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #17191E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343B46;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4C9EFF;
+}
+
+/* Blender-inspired compact range slider */
+input[type="range"].blender-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #17191E;
+  border: 1px solid #343B46;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].blender-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: #4C9EFF;
+  border: 1px solid #17191E;
+  cursor: pointer;
+}
+
+input[type="range"].blender-slider::-webkit-slider-thumb:hover {
+  background: #74B5FF;
+}
+
+/* Print / PDF Engineering Report stylesheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-container {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

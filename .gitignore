@@ -1,0 +1,21 @@
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+apcd_lab.db
+*.sqlite3
+
+# Logs & Environment
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
