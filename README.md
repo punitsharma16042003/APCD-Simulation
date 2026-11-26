@@ -2,6 +2,8 @@
 
 **DESIGN · SIMULATE · ANALYZE · OPTIMIZE**
 
+## TO EXPLORE CLICK HERE  https://punitsharma16042003.github.io/APCD-Simulation/
+
 APCD LAB is a Blender-inspired interactive 3D engineering simulation platform for inspecting, sizing, analyzing, and optimizing **10 industrial Air Pollution Control Devices (APCDs)**.
 
 ## Supported APCD Equipment (10 Devices)
@@ -27,7 +29,17 @@ APCD LAB is a Blender-inspired interactive 3D engineering simulation platform fo
 - **Analytics, Sensitivity & Optimization**: Interactive Plotly grade-efficiency curves, automated parameter sensitivity tornado & dual-axis sweeps, Baseline vs Modified comparison, cross-APCD benchmark, and constraint-driven design optimization.
 - **Engineering Reports & Persistence**: Export printable PDF reports, CSV calculation sheets, and JSON design packages, plus SQLite/PostgreSQL persistence via FastAPI.
 
+
+## Screenshots
+![Main Dashboard](1.png)
+![Others APCD Devices](2.png)
+![Analytical and Sensitivity Dashboard](3.png)
+![Comparision Between Two Designs](4.png)
+![Equations and Database](5.png)
+![Electrostatic Precipitator](6.png)
+
 ## Running the Application
+
 
 ### 1. Frontend (React + TypeScript + Three.js + Plotly)
 ```bash
